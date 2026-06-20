@@ -1,6 +1,6 @@
 # cfstream Wiki
 
-> 中文版: [Home](Home zh CN)
+> 中文版：[首页](Home-zh-CN)
 
 Welcome to the official wiki for **cfstream**.
 
