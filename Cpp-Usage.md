@@ -221,7 +221,7 @@ cfs::cfs(nullptr, nullptr);
 
 This is allowed, but it has no practical effect.
 
-### Close Standard Stream Redirection
+### Close File Redirection and Restore Console Streams
 
 ### Function
 
