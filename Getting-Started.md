@@ -195,7 +195,7 @@ In this mode:
 
 ## Redirect Only Input or Output
 
-Both input and output file names can be `NULL`.
+Both input and output file names can be `NULL`.（in C++ it can also be `nullptr`）
 
 If a parameter is `NULL`, the corresponding stream will not be redirected.
 
