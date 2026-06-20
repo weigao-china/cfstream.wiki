@@ -478,7 +478,7 @@ This keeps file I/O and console I/O separate.
 
 Use `cfs::cfs()` only when you want behavior similar to `freopen`.
 
-## Using cfstream with Competitive Programming Templates
+## Using cfstream with OI
 
 Example:
 
