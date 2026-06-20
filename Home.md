@@ -21,7 +21,7 @@ The library is intended for scenarios such as:
 
 - competitive programming
 - local file-based testing
-- Redirects input and output with a single function call
+- handling large amounts of input
 - small C/C++ projects that need lightweight stream helpers
 
 ## Current Version
