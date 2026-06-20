@@ -478,16 +478,22 @@ This keeps file I/O and console I/O separate.
 
 Use `cfs::cfs()` only when you want behavior similar to `freopen`.
 
-## Using cfstream with Informatics Olympiad（OI）
+## Using cfstream for Local OI Debugging
+
+`cfstream` can be useful when practicing Informatics Olympiad (OI) problems locally.
+
+For local debugging, you can redirect standard input and output to files, so that `cin`, `cout`, `scanf`, and `printf` all use the specified files.
+
+**This usage is intended only for convenient local debugging at home. It is not intended for submission on OI online judges or official contest judging machines.**
 
 Example:
 
 ```cpp
 #include <bits/stdc++.h>
 #include "cfs.hpp"
+
 using namespace std;
-using cfs::cin;
-using cfs::cout;
+
 #define int long long
 #define endl '\n'
 
@@ -496,25 +502,31 @@ signed main() {
     cin.tie(nullptr);
     cout.tie(nullptr);
 
-    cfs::cppfs("test.in", "test.out");
+    cfs::cfs("test.in", "test.out");
 
     int n;
     cin >> n;
     cout << n << endl;
 
-    cfs::closecppfs();
+    int m;
+    scanf("%lld", &m);
+    printf("%lld\n", m);
+
+    cfs::closecfs();
     return 0;
 }
 ```
 
-Note that in this example:
+In this example:
 
-- unqualified `cin` means `std::cin`
-- unqualified `cout` means `std::cout`
-- `cfs::cin` means the cfstream input file stream
-- `cfs::cout` means the cfstream output file stream
+- `cin` reads from `test.in`
+- `cout` writes to `test.out`
+- `scanf` reads from `test.in`
+- `printf` writes to `test.out`
 
-Because the project uses `cfs::cin` and `cfs::cout`, it is usually clearer to keep the `cfs::` prefix.
+Because `cfs::cfs()` redirects the standard input and output streams, both C++-style I/O and C-style I/O use the redirected files.
+
+For online judge submission, remove the cfstream header and all cfstream function calls unless the judge explicitly allows custom file I/O helpers.
 
 ## Multiple Source Files
 
