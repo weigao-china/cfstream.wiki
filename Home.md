@@ -1,5 +1,7 @@
 # cfstream Wiki
 
+> 中文版: [Home](Home zh CN)
+
 Welcome to the official wiki for **cfstream**.
 
 `cfstream` is a lightweight C/C++ header-only library designed to make file input and output redirection easier. It provides simple interfaces for redirecting standard streams, using independent C++ file streams, and querying the current library version.
