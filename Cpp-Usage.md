@@ -478,16 +478,16 @@ This keeps file I/O and console I/O separate.
 
 Use `cfs::cfs()` only when you want behavior similar to `freopen`.
 
-## Using cfstream with OI
+## Using cfstream with Informatics Olympiad（OI）
 
 Example:
 
 ```cpp
 #include <bits/stdc++.h>
 #include "cfs.hpp"
-
 using namespace std;
-
+using cfs::cin;
+using cfs::cout;
 #define int long long
 #define endl '\n'
 
@@ -499,8 +499,8 @@ signed main() {
     cfs::cppfs("test.in", "test.out");
 
     int n;
-    cfs::cin >> n;
-    cfs::cout << n << endl;
+    cin >> n;
+    cout << n << endl;
 
     cfs::closecppfs();
     return 0;
