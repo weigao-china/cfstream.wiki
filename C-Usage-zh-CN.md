@@ -45,7 +45,7 @@ cfs.h requires C99 or later.
 #include <stdio.h>
 ```
 
-这意味着在包含 `cfs.h` 后，可以使用常见的标准输入输出设施，例如 `scanf`、`printf`、`stdin`、`stdout`、`NULL` 和 `freopen`。
+这意味着在包含 `cfs.h` 后，可以使用常见的标准输入输出设施，例如 `scanf`、`printf`。
 
 ## 基本用法
 
@@ -259,7 +259,7 @@ extern "C" {
 
 `cfs.h` 主要用于 C 项目。
 
-> **提示：** 在 C++ 中，如果你想在不使用 `cfs` 命名空间的情况下使用 cfstream，确实可以包含 `cfs.h`。不过，**这种用法不推荐**。C 头文件只提供类似于 `cfs.hpp` 中[标准流重定向](https://github.com/weigao-china/cfstream/wiki/Cpp-Usage#mode-1-standard-stream-redirection)的功能，并且由于它不使用命名空间，可能会在 C++ 项目中造成命名冲突。由这种用法导致的问题可能不会被官方支持。
+> **提示：** 在 C++ 中，如果你想在不使用 `cfs` 命名空间的情况下使用 cfstream，确实可以包含 `cfs.h`。不过，**这种用法不推荐**。C 头文件只提供类似于 `cfs.hpp` 中[标准流重定向](https://github.com/weigao-china/cfstream/wiki/Cpp-Usage-zh-CN#%E6%A8%A1%E5%BC%8F%E4%B8%80%E6%A0%87%E5%87%86%E6%B5%81%E9%87%8D%E5%AE%9A%E5%90%91)的功能，并且由于它不使用命名空间，可能会在 C++ 项目中造成命名冲突。由这种用法导致的问题可能不会被官方支持。
 
 ## 常见错误
 
