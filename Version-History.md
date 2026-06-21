@@ -16,11 +16,20 @@ Current version:
 1.3.0
 ```
 
-Recommended version:
+## Recommended Version
+
+For most users, the recommended version is:
 
 ```text
 V1.3.0
 ```
+
+If your project must use a C standard earlier than C99, the recommended version is:
+
+```text
+V1.2.0
+```
+
 
 Version `1.3.0` is recommended for all users, especially users who need macOS, Linux, or multi-file project support.
 
@@ -285,20 +294,6 @@ It restored standard streams using:
 
 ```text
 CON
-```
-
-### Recommended Version
-
-For most users, the recommended version is:
-
-```text
-V1.3.0
-```
-
-If your project must use a C standard earlier than C99, the recommended version is:
-
-```text
-V1.2.0
 ```
 
 ## See Also
