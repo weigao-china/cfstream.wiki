@@ -259,7 +259,7 @@ However, for normal C++ projects, prefer using:
 
 Use `cfs.h` mainly for C projects.
 
-tips:In C++ ,if you want to use `cfs` without namespace you **can** use `cfs.h` but we don't suggest it ,because it only provide similar like[Standard Stream Redirection](https://github.com/weigao-china/cfstream/wiki/Cpp-Usage#mode-1-standard-stream-redirection) in `cfs.hpp`,and  definitely it will be unsafe in C++ since it does't have namespace.
+> **Tip:** In C++, if you want to use cfstream without the `cfs` namespace, you **can** include `cfs.h`. However, **this is not recommended**. The C header only provides functionality similar to [standard stream redirection](https://github.com/weigao-china/cfstream/wiki/Cpp-Usage#mode-1-standard-stream-redirection) in `cfs.hpp`, and because it does not use a namespace, it may cause naming conflicts in C++ projects. Issues caused by this usage may not be officially supported.
 
 ## Common Mistakes
 
@@ -319,25 +319,6 @@ Although the operating system usually closes files when the program exits, expli
 
 It attempts to restore standard input and output back to the console device.
 
-### 5. Including both `cfs.h` and `cfs.hpp` in the same file
-
-In normal use, do not include both headers in the same source file.
-
-Use:
-
-```c
-#include "cfs.h"
-```
-
-for C source files.
-
-Use:
-
-```cpp
-#include "cfs.hpp"
-```
-
-for C++ source files.
 
 ## Function Summary
 
