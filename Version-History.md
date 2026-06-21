@@ -287,101 +287,18 @@ It restored standard streams using:
 CON
 ```
 
-### Notes
-
-This version was the starting point of cfstream.
-
-It did not yet provide:
-
-- a version query function
-- official C support
-- separated `cfs.h` and `cfs.hpp`
-- cross-platform stream restoration
-- C99 standard checks
-- `nullptr` support
-
-## Compatibility Notes
-
-### Header Compatibility
-
-| Version | C++ Header | C Header |
-|---|---|---|
-| `1.0.0` | `cfs.h` | Not available |
-| `1.1.0` | `cfs.h` | Not available |
-| `1.2.0` | `cfs.hpp` | `cfs.h` |
-| `1.3.0` | `cfs.hpp` | `cfs.h` |
-
-For modern cfstream usage:
-
-- Use `cfs.hpp` for C++ projects.
-- Use `cfs.h` for C projects.
-
-### Platform Compatibility
-
-| Version | Windows | macOS / Linux |
-|---|---|---|
-| `1.0.0` | Supported | Not supported for stream restoration |
-| `1.1.0` | Supported | Not supported for stream restoration |
-| `1.2.0` | Supported | Not supported for stream restoration |
-| `1.3.0` | Supported | Supported for normal terminal environments |
-
-### Language Compatibility
-
-| Version | C++ Support | C Support |
-|---|---|---|
-| `1.0.0` | Yes | No |
-| `1.1.0` | Yes | No |
-| `1.2.0` | Yes | Yes |
-| `1.3.0` | Yes | Yes |
-
-### Standard Requirements
-
-| Header | Version | Requirement |
-|---|---|---|
-| `cfs.hpp` | `1.2.0` and later | C++98 or later |
-| `cfs.h` | `1.2.0` | C language support added |
-| `cfs.h` | `1.3.0` and later | C99 or later |
-
-## Upgrade Recommendations
-
-### From V1.0.0 or V1.1.0
-
-Upgrade to `V1.3.0`.
-
-Important changes:
-
-- Use `cfs.hpp` instead of `cfs.h` for C++ projects.
-- Use `cfs.h` only for C projects.
-- Update documentation and includes if needed.
-
-Old C++ include:
-
-```cpp
-#include "cfs.h"
-```
-
-Modern C++ include:
-
-```cpp
-#include "cfs.hpp"
-```
-
-### From V1.2.0
-
-Upgrade to `V1.3.0` if you need:
-
-- macOS support
-- Linux support
-- safer multi-file header usage
-- C99 standard checking
-- C++11 `nullptr` support in `cfs::cfs()`
-
 ### Recommended Version
 
 For most users, the recommended version is:
 
 ```text
 V1.3.0
+```
+
+If your project must use a C standard earlier than C99, the recommended version is:
+
+```text
+V1.2.0
 ```
 
 ## See Also
