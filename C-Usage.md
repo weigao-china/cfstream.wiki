@@ -259,24 +259,7 @@ However, for normal C++ projects, prefer using:
 
 Use `cfs.h` mainly for C projects.
 
-## Recommended Usage Style
-
-For most C programs, the recommended style is:
-
-```c
-#include "cfs.h"
-
-int main(void) {
-    cfs("test.in", "test.out");
-
-    /* your code here */
-
-    closecfs();
-    return 0;
-}
-```
-
-Use `cfs()` when you want behavior similar to `freopen`, but with a small wrapper provided by cfstream.
+tips:In C++ ,if you want to use `cfs` without namespace you **can** use `cfs.h` but we don't suggest it ,because it only provide similar like[Standard Stream Redirection](https://github.com/weigao-china/cfstream/wiki/Cpp-Usage#mode-1-standard-stream-redirection) in `cfs.hpp`,and  definitely it will be unsafe in C++ since it does't have namespace.
 
 ## Common Mistakes
 
