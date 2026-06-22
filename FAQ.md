@@ -20,28 +20,6 @@ It is especially suitable for local testing, debugging, and file-based input/out
 
 ## Which header should I include?
 
-# FAQ
-
-This page answers some common project-level questions about **cfstream**.
-
-## What is cfstream?
-
-cfstream is a lightweight C/C++ header-only library designed to make file input/output operations and redirection easier.
-
-It provides simple interfaces for redirecting standard input and output, using independent C++ file streams, and checking the current library version.
-
-In short, cfstream is a small helper library for local file-based testing and simple file I/O redirection in C and C++ projects.
-
-## Who is cfstream designed for?
-
-cfstream is designed for C and C++ users who need a simple way to work with file input and output.
-
-It may be useful for students, beginners, Informatics Olympiad (OI) learners, competitive programming users, and developers working on small C/C++ projects.
-
-It is especially suitable for local testing, debugging, and file-based input/output scenarios where a lightweight helper is enough.
-
-## Which header should I include?
-
 For modern cfstream usage, include the header that matches your language:
 
 | Language | Recommended Header |
