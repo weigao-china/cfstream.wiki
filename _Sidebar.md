@@ -17,7 +17,7 @@
 - [快速开始](Getting-Started-zh-CN)
 - [C++ 用法](Cpp-Usage-zh-CN)
 - [C 用法](C-Usage-zh-CN)
-- [示例代码](Examples-zh-CN)
+- [使用案例](Examples-zh-CN)
 - [API 参考](API-Reference-zh-CN)
 - [版本历史](Version-History-zh-CN)
 - [常见问题](FAQ-zh-CN)
