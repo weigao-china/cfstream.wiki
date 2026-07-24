@@ -26,7 +26,7 @@ The library is intended for scenarios such as:
 
 ## Current Version
 
-Current version: **1.3.0**
+Current version: **1.4.0**
 
 For detailed changes between versions, see:
 
