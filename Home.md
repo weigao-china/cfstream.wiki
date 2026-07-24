@@ -26,7 +26,7 @@ The library is intended for scenarios such as:
 
 ## Current Version
 
-Current version: **1.4.0**
+Current version: **1.4.0**   We are updating wiki for this version now.The current wiki supports version 1.3.0
 
 For detailed changes between versions, see:
 
