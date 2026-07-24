@@ -22,7 +22,7 @@ cfstream provides two public headers:
 Current version:
 
 ```text
-1.3.0
+1.4.0
 ```
 
 ## C++ API
