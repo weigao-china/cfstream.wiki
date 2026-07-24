@@ -13,7 +13,7 @@ For the latest release package, see the repository releases page:
 Current version:
 
 ```text
-1.3.0
+1.4.0
 ```
 
 ## Recommended Version
@@ -21,7 +21,7 @@ Current version:
 For most users, the recommended version is:
 
 ```text
-V1.3.0
+V1.4.0
 ```
 
 If your project must use a C standard earlier than C99, the recommended version is:
@@ -31,7 +31,7 @@ V1.2.0
 ```
 
 
-Version `1.3.0` is recommended for all users, especially users who need macOS, Linux, or multi-file project support.
+Version `1.4.0` is recommended for all users, especially users who need macOS, Linux, or multi-file project support.
 
 ## Version Summary
 
