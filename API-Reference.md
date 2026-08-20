@@ -281,8 +281,6 @@ Error-from-cfs Already open cppfs, please close first!
 * `cfs::cppfs()` does not redirect `std::cin` or `std::cout`.
 * `scanf` and `printf` are not affected.
 * `NULL` or `nullptr` can be used to skip opening the corresponding stream.
-* If `input` is `NULL` or `nullptr`, `cfs::cin` is not opened.
-* If `output` is `NULL` or `nullptr`, `cfs::cout` is not opened.
 * Passing both parameters as `NULL` or `nullptr` is allowed, but has no practical effect.
 * Use `cfs::closecppfs()` before calling `cfs::cppfs()` again.
 
@@ -663,6 +661,16 @@ Error-from-cfs Already open cppfs,please close first!
 ```
 
 The function then returns without reopening the streams.
+
+
+
+### `cfs::cppfs()` failed to open a file
+
+If the input file cannot be opened, an error message is printed to `std::cerr`:
+
+```text
+Error-from-cfs Failed to open input file: <path>
+```
 
 ### C standard too old
 
