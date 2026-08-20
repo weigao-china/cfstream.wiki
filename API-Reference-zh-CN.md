@@ -72,10 +72,10 @@ static inline const char* cfs::getversion();
 |---|---|
 | `const char*` | 当前 cfstream 版本字符串 |
 
-对于版本 `1.3.0`，返回的字符串为：
+对于版本 `1.4.0`，返回的字符串为：
 
 ```text
-1.3.0
+1.4.0
 ```
 
 ### 行为
@@ -147,6 +147,8 @@ printf
 - 两个参数都传入 `NULL` 或 `nullptr` 是允许的，但没有实际意义。
 - 该函数不会打开 `cfs::cin` 或 `cfs::cout`。
 - 如需将标准流恢复到控制台，请使用 `cfs::closecfs()`。
+- 在重定向之前，相应的标准流会被刷新。
+- 如果 `freopen()` 失败，会向 `std::cerr` 输出错误信息。
 
 ### 示例
 
@@ -201,6 +203,8 @@ static inline void cfs::closecfs();
 - 它会将标准流重新定向回控制台设备。
 - 它不会影响 `cfs::cin` 或 `cfs::cout`。
 - 对于独立 C++ 文件流，请使用 `cfs::closecppfs()`。
+- 在恢复标准流之前，该函数会刷新 `stdin` 和 `stdout`。
+- 如果恢复任一标准流失败，会向 `std::cerr` 输出错误信息。
 
 ### 示例
 
@@ -271,8 +275,8 @@ Error-from-cfs Already open cppfs,please close first!
 
 - `cfs::cppfs()` 不会重定向 `std::cin` 或 `std::cout`。
 - `scanf` 和 `printf` 不会受到影响。
-- 不要向 `cfs::cppfs()` 传入 `NULL` 或 `nullptr`。
-- 如果需要单边重定向，请使用 `cfs::cfs()`。
+- `NULL` 或 `nullptr` 可以用于跳过打开对应的文件流。
+- 两个参数都传入 `NULL` 或 `nullptr` 是允许的，但没有实际意义。
 - 再次调用 `cfs::cppfs()` 前，请先调用 `cfs::closecppfs()`。
 
 ### 示例
@@ -469,10 +473,10 @@ static inline const char* cfs_getversion(void);
 |---|---|
 | `const char*` | 当前 cfstream 版本字符串 |
 
-对于版本 `1.3.0`，返回的字符串为：
+对于版本 `1.4.0`，返回的字符串为：
 
 ```text
-1.3.0
+1.4.0
 ```
 
 ### 行为
@@ -539,6 +543,8 @@ printf
 - C 不支持 `nullptr`。
 - 两个参数都传入 `NULL` 是允许的，但没有实际意义。
 - 如需将标准流恢复到控制台，请使用 `closecfs()`。
+- 在重定向之前，相应的标准流会被刷新。
+- 如果 `freopen()` 失败，会向 `stderr` 输出错误信息。
 
 ### 示例
 
@@ -591,6 +597,8 @@ static inline void closecfs(void);
 - 该函数不会永久关闭 `stdin` 或 `stdout`。
 - 它会将标准流重新定向回控制台设备。
 - 在不再需要文件重定向时，应在 `cfs()` 之后调用它。
+- 在恢复标准流之前，`closecfs()` 会刷新 `stdin` 和 `stdout`。
+- 如果恢复任一标准流失败，会向 `stderr` 输出错误信息。
 
 ### 示例
 
@@ -619,8 +627,8 @@ int main(void) {
 | `cfs::cfs` | `output` | 是 | C++11 或更高版本 | 如果为空，则不重定向输出 |
 | `cfs` | `input` | 是 | 否 | C 不支持 `nullptr` |
 | `cfs` | `output` | 是 | 否 | C 不支持 `nullptr` |
-| `cfs::cppfs` | `input` | 不推荐 | 不推荐 | 请使用有效文件名 |
-| `cfs::cppfs` | `output` | 不推荐 | 不推荐 | 请使用有效文件名 |
+| cfs::cppfs | input | 是 | C++11 或更高版本 | 如果为空，则 cfs::cin 不会被打开 |
+| cfs::cppfs | output | 是 | C++11 或更高版本 | 如果为空，则 cfs::cout 不会被打开 |
 
 ## 返回值
 
@@ -642,10 +650,21 @@ int main(void) {
 如果在 `cfs::cin` 或 `cfs::cout` 已经打开时调用 `cfs::cppfs()`，它会向 `std::cerr` 输出以下信息：
 
 ```text
-Error-from-cfs Already open cppfs,please close first!
+Error-from-cfs Already open cppfs, please close first!
 ```
 
 随后函数返回，不会重新打开文件流。
+
+### `cfs::cppfs()` 打开文件失败
+
+如果输入文件无法打开，会向 `std::cerr` 输出错误信息：
+```text
+Error-from-cfs Failed to open input file: <path>
+```
+如果输出文件无法打开，会向 `std::cerr` 输出错误信息：
+```text
+Error-from-cfs Failed to open output file: <path>
+```
 
 ### C 标准过旧
 
