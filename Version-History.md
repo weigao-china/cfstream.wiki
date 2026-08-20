@@ -41,6 +41,38 @@ Version `1.4.0` is recommended for all users, especially users who need macOS, L
 | `1.1.0` | 2026-05-01 | Added version query and improved safety behavior |
 | `1.2.0` | 2026-05-17 | Added C support; split C++ and C headers; added `NULL` support for selective redirection |
 | `1.3.0` | 2026-06-19 | Added cross-platform console restoration; changed functions to `static inline`; added C99 check and C++ `nullptr` support |
+｜ `1.4.0`  | 2026-08-20 | Added independent C++ file streams; improved file opening error handling; updated API documentation ｜
+
+## V1.4.0
+
+Release date:
+```text
+2026-08-20
+```
+
+Tag:
+```text
+V1.4.0
+```
+
+### Release Type
+
+Feature and API improvement update.
+
+### Main Changes
+
+For the C++ version, `cfs.hpp`:
+
+  * Added independent C++ file streams through `cfs::cin` and `cfs::cout`.
+  * Added `cfs::cppfs()` and `cfs::closecppfs()`.
+  * Added support for passing `NULL` or `nullptr` to `cfs::cppfs()` to skip opening a specific stream.
+  * Improved file opening error handling.
+  * Updated the version string to `1.4.0`.
+
+For both C and C++ versions:
+
+  * Improved error reporting for file and stream operations.
+  * Updated API documentation.
 
 ## V1.3.0
 
