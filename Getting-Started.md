@@ -193,13 +193,14 @@ In this mode:
 - `scanf` reads from the input file
 - `printf` writes to the output file
 
-## Redirect Only Input or Output
+## Optional Input or Output
 
-Both input and output file names can be `NULL`.
+The input or output file name can be omitted by passing `NULL` or `nullptr`.
 
-In C++, `nullptr` can also be used when compiling with C++11 or later.
+- `NULL` can be used in both C and C++.
+- `nullptr` can be used in C++11 and later.
 
-If a parameter is `NULL` (or `nullptr` in C++11 and later), the corresponding stream will not be redirected.  
+If a parameter is `NULL` or `nullptr`, the corresponding stream will not be redirected.
 
 ## Check the Version
 
