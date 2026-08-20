@@ -45,7 +45,7 @@ cfs.h requires C99 or later.
 #include <stdio.h>
 ```
 
-这意味着在包含 `cfs.h` 后，可以使用常见的标准输入输出设施，例如 `scanf`、`printf`。
+这意味着在包含 `cfs.h` 后，可以使用常见的标准输入输出函数，例如 `scanf`、`printf`。
 
 ## 基本用法
 
