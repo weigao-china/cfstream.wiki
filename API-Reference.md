@@ -72,10 +72,10 @@ None.
 |---|---|
 | `const char*` | Current cfstream version string |
 
-For version `1.3.0`, the returned string is:
+For version `1.4.0`, the returned string is:
 
 ```text
-1.3.0
+1.4.0
 ```
 
 ### Behavior
@@ -149,6 +149,8 @@ They will use the redirected standard input/output streams.
 - Passing both parameters as `NULL` or `nullptr` is allowed, but has no practical effect.
 - This function does not open `cfs::cin` or `cfs::cout`.
 - Use `cfs::closecfs()` to restore standard streams to the console.
+- Before redirection, the corresponding standard stream is flushed.
+- If `freopen()` fails, an error message is printed to `std::cerr`.
 
 ### Example
 
@@ -203,6 +205,8 @@ Internally, this function redirects `stdin` and `stdout` back to platform-specif
 - It redirects the standard streams back to the console device.
 - It does not affect `cfs::cin` or `cfs::cout`.
 - For independent C++ file streams, use `cfs::closecppfs()` instead.
+- Before restoring the streams, this function flushes `stdin` and `stdout`.
+- If restoring either stream fails, an error message is printed to `std::cerr`.
 
 ### Example
 
@@ -256,26 +260,31 @@ None.
 
 ### Behavior
 
-If neither `cfs::cin` nor `cfs::cout` is open, this function opens:
-
+If neither `cfs::cin` nor `cfs::cout` is open, this function opens the corresponding streams when the parameters are not null:
 ```cpp
 cfs::cin.open(input);
 cfs::cout.open(output);
 ```
 
+If `input` is `NULL` or `nullptr`, `cfs::cin` is not opened.
+
+If `output` is `NULL` or `nullptr`, `cfs::cout` is not opened.
+
 If either `cfs::cin` or `cfs::cout` is already open, this function does not reopen them and prints an error message to `std::cerr`:
 
 ```text
-Error-from-cfs Already open cppfs,please close first!
+Error-from-cfs Already open cppfs, please close first!
 ```
 
 ### Notes
 
-- `cfs::cppfs()` does not redirect `std::cin` or `std::cout`.
-- `scanf` and `printf` are not affected.
-- Do not pass `NULL` or `nullptr` to `cfs::cppfs()`.
-- If you need single-side redirection, use `cfs::cfs()` instead.
-- Use `cfs::closecppfs()` before calling `cfs::cppfs()` again.
+* `cfs::cppfs()` does not redirect `std::cin` or `std::cout`.
+* `scanf` and `printf` are not affected.
+* `NULL` or `nullptr` can be used to skip opening the corresponding stream.
+* If `input` is `NULL` or `nullptr`, `cfs::cin` is not opened.
+* If `output` is `NULL` or `nullptr`, `cfs::cout` is not opened.
+* Passing both parameters as `NULL` or `nullptr` is allowed, but has no practical effect.
+* Use `cfs::closecppfs()` before calling `cfs::cppfs()` again.
 
 ### Example
 
@@ -471,10 +480,10 @@ None.
 |---|---|
 | `const char*` | Current cfstream version string |
 
-For version `1.3.0`, the returned string is:
+For version `1.4.0`, the returned string is:
 
 ```text
-1.3.0
+1.4.0
 ```
 
 ### Behavior
@@ -543,6 +552,8 @@ They will use the redirected standard input/output streams.
 - C does not support `nullptr`.
 - Passing both parameters as `NULL` is allowed, but has no practical effect.
 - Use `closecfs()` to restore standard streams to the console.
+- Before redirection, the corresponding standard stream is flushed.
+- If `freopen()` fails, an error message is printed to `stderr`.
 
 ### Example
 
@@ -595,6 +606,8 @@ Internally, this function redirects `stdin` and `stdout` back to platform-specif
 - This function does not permanently close `stdin` or `stdout`.
 - It redirects the standard streams back to the console device.
 - It should be used after `cfs()` when you no longer need file redirection.
+- Before restoring the streams, `closecfs()` flushes `stdin` and `stdout`.
+- If restoring either stream fails, an error message is printed to `stderr`.
 
 ### Example
 
@@ -623,8 +636,8 @@ int main(void) {
 | `cfs::cfs` | `output` | Yes | C++11 or later | If null, output is not redirected |
 | `cfs` | `input` | Yes | No | C does not support `nullptr` |
 | `cfs` | `output` | Yes | No | C does not support `nullptr` |
-| `cfs::cppfs` | `input` | Not recommended | Not recommended | Use a valid file name |
-| `cfs::cppfs` | `output` | Not recommended | Not recommended | Use a valid file name |
+| `cfs::cppfs` | input  | Yes | C++11 or later | If null, `cfs::cin` is not opened |
+| `cfs::cppfs` | output | Yes | C++11 or later | If null, `cfs::cout` is not opened |
 
 ## Return Values
 
