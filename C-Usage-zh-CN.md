@@ -59,6 +59,10 @@ void cfs(const char* input, const char* output);
 
 其内部使用 `freopen` 实现。
 
+在重定向之前，`cfs()` 会刷新相应的标准流。
+
+如果 `freopen()` 失败，会向 `stderr` 输出错误信息。
+
 ### 示例
 
 ```c
@@ -168,6 +172,10 @@ void closecfs(void);
 
 它并不是永久关闭 `stdin` 或 `stdout` 本身，而是将标准流重新定向回控制台设备。
 
+在恢复标准流之前，`closecfs()` 会刷新 `stdin` 和 `stdout`。
+
+如果恢复任一标准流失败，会向 `stderr` 输出错误信息。
+
 示例：
 
 ```c
@@ -217,10 +225,10 @@ int main(void) {
 }
 ```
 
-对于版本 `1.3.0`，输出为：
+对于版本 `1.4.0`，输出为：
 
 ```text
-1.3.0
+1.4.0
 ```
 
 ## 函数定义与链接属性
