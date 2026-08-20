@@ -41,38 +41,57 @@ Version `1.4.0` is recommended for all users, especially users who need macOS, L
 | `1.1.0` | 2026-05-01 | Added version query and improved safety behavior |
 | `1.2.0` | 2026-05-17 | Added C support; split C++ and C headers; added `NULL` support for selective redirection |
 | `1.3.0` | 2026-06-19 | Added cross-platform console restoration; changed functions to `static inline`; added C99 check and C++ `nullptr` support |
-| `1.4.0`  | 2026-08-20 | Added independent C++ file streams; improved file opening error handling; updated API documentation |
+| `1.4.0` | 2026-08-20 | Improved file and stream error handling; added stream flushing and state clearing; improved `cppfs()` behavior; added header protection |
 
 ## V1.4.0
 
 Release date:
+
 ```text
 2026-08-20
 ```
 
 Tag:
+
 ```text
 V1.4.0
 ```
 
 ### Release Type
 
-Feature and API improvement update.
+File handling and API safety improvement.
 
 ### Main Changes
 
-For the C++ version, `cfs.hpp`:
-
-  * Added independent C++ file streams through `cfs::cin` and `cfs::cout`.
-  * Added `cfs::cppfs()` and `cfs::closecppfs()`.
-  * Added support for passing `NULL` or `nullptr` to `cfs::cppfs()` to skip opening a specific stream.
-  * Improved file opening error handling.
-  * Updated the version string to `1.4.0`.
-
 For both C and C++ versions:
 
-  * Improved error reporting for file and stream operations.
-  * Updated API documentation.
+- Added `fflush()` before standard stream redirection and restoration.
+- Added error checking for `freopen()` when redirecting or restoring standard streams.
+- Added error messages when standard stream redirection or restoration fails.
+- Updated the version string to `1.4.0`.
+
+For the C++ version, `cfs.hpp`:
+
+- Added `#pragma once` for additional header protection.
+- Added support for passing `NULL` or `nullptr` to `cppfs()` to skip opening a specific file stream.
+- Added file opening failure checks for `cfs::cin` and `cfs::cout`.
+- Added error messages when `cfs::cin` or `cfs::cout` fails to open.
+- Added `clear()` calls to `cfs::cin` and `cfs::cout` after closing them with `closecppfs()`.
+- Improved the error message displayed when `cppfs()` is called while the file streams are already open.
+
+For the C version, `cfs.h`:
+
+- Added input and output file opening failure checks.
+- Added error messages when input or output files fail to open.
+- Added error checking when restoring `stdin` and `stdout`.
+
+### Notes
+
+- `cppfs()` now allows `NULL` or `nullptr` to be used to skip opening `cfs::cin` or `cfs::cout`.
+- File opening and standard stream restoration failures are now reported through `std::cerr` in C++ and `stderr` in C.
+- `closecppfs()` clears the stream states after closing `cfs::cin` and `cfs::cout`.
+- This version keeps the cross-platform standard stream restoration introduced in `V1.3.0`.
+- The C API still requires C99 or later.
 
 ## V1.3.0
 
