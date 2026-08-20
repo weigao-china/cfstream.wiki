@@ -59,6 +59,10 @@ This function redirects standard input and/or standard output.
 
 Internally, it uses `freopen`.
 
+Before redirection, `cfs()` flushes the corresponding standard stream.
+
+If `freopen()` fails, an error message is printed to `stderr`.
+
 ### Example
 
 ```c
@@ -168,6 +172,10 @@ This function ends the file redirection created by `cfs()` and attempts to resto
 
 It does not permanently close `stdin` or `stdout` themselves. Instead, it redirects the standard streams back to the console device.
 
+Before restoring the streams, `closecfs()` flushes `stdin` and `stdout`.
+
+If restoring either stream fails, an error message is printed to `stderr`.
+
 Example:
 
 ```c
@@ -217,10 +225,10 @@ int main(void) {
 }
 ```
 
-For version `1.3.0`, the output is:
+For version `1.4.0`, the output is:
 
 ```text
-1.3.0
+1.4.0
 ```
 
 ## Function Definitions and Linkage
