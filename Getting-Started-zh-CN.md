@@ -14,7 +14,7 @@ C++ 项目请使用：
 #include "cfs.hpp"
 ```
 
-推荐标准：
+支持标准：
 
 - C++98 或更高版本
 
@@ -193,73 +193,15 @@ int main(void) {
 - `scanf` 从输入文件读取
 - `printf` 向输出文件写入
 
-## 只重定向输入或输出
+## 可选输入或输出
 
-输入文件名和输出文件名都可以传入 `NULL`。
+输入文件名或输出文件名可以通过传入 `NULL` 或 `nullptr` 来省略。
 
-在 C++ 中，也可以使用 `nullptr`。
+- `NULL` 可以在 C 和 C++ 中使用。
+- `nullptr` 可以在 C++11 及更高版本中使用。
 
 如果某个参数为 `NULL` 或 `nullptr`，对应的流就不会被重定向。
 
-### 只重定向输出
-
-```cpp
-#include <iostream>
-#include "cfs.hpp"
-
-int main() {
-    cfs::cfs(NULL, "test.out");
-
-    int n;
-    std::cin >> n;
-    std::cout << n << '\n';
-
-    cfs::closecfs();
-
-    return 0;
-}
-```
-
-在这个例子中：
-
-- 输入仍然来自控制台
-- 输出会写入 `test.out`
-
-如果你使用的是支持 `nullptr` 的 C++ 标准，也可以写成：
-
-```cpp
-cfs::cfs(nullptr, "test.out");
-```
-
-### 只重定向输入
-
-```cpp
-#include <iostream>
-#include "cfs.hpp"
-
-int main() {
-    cfs::cfs("test.in", NULL);
-
-    int n;
-    std::cin >> n;
-    std::cout << n << '\n';
-
-    cfs::closecfs();
-
-    return 0;
-}
-```
-
-在这个例子中：
-
-- 输入会从 `test.in` 读取
-- 输出仍然发送到控制台
-
-如果你使用的是支持 `nullptr` 的 C++ 标准，也可以写成：
-
-```cpp
-cfs::cfs("test.in", nullptr);
-```
 
 ## 查看当前版本
 
