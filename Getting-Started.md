@@ -195,57 +195,11 @@ In this mode:
 
 ## Redirect Only Input or Output
 
-Both input and output file names can be `NULL`.（in C++ it can also be `nullptr`）
+Both input and output file names can be `NULL`.
 
-If a parameter is `NULL`, the corresponding stream will not be redirected.
+In C++, `nullptr` can also be used when compiling with C++11 or later.
 
-### Redirect only output
-
-```cpp
-#include <iostream>
-#include "cfs.hpp"
-
-int main() {
-    cfs::cfs(NULL, "test.out");
-
-    int n;
-    std::cin >> n;
-    std::cout << n << '\n';
-
-    cfs::closecfs();
-
-    return 0;
-}
-```
-
-In this example:
-
-- input still comes from the console
-- output is written to `test.out`
-
-### Redirect only input
-
-```cpp
-#include <iostream>
-#include "cfs.hpp"
-
-int main() {
-    cfs::cfs("test.in", NULL);
-
-    int n;
-    std::cin >> n;
-    std::cout << n << '\n';
-
-    cfs::closecfs();
-
-    return 0;
-}
-```
-
-In this example:
-
-- input is read from `test.in`
-- output still goes to the console
+If a parameter is `NULL` (or `nullptr` in C++11 and later), the corresponding stream will not be redirected.  
 
 ## Check the Version
 
@@ -281,7 +235,7 @@ The version is returned as a `const char*`.
 
 ## Basic Notes
 
-Remember to close the stream when you no longer need it.
+Remember to close the stream when you no longer need them.
 
 For C++ independent file streams:
 
