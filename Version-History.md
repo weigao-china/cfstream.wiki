@@ -41,7 +41,7 @@ Version `1.4.0` is recommended for all users, especially users who need macOS, L
 | `1.1.0` | 2026-05-01 | Added version query and improved safety behavior |
 | `1.2.0` | 2026-05-17 | Added C support; split C++ and C headers; added `NULL` support for selective redirection |
 | `1.3.0` | 2026-06-19 | Added cross-platform console restoration; changed functions to `static inline`; added C99 check and C++ `nullptr` support |
-| `1.4.0`  | 2026-08-20 | Added independent C++ file streams; improved file opening error handling; updated API documentation ｜
+| `1.4.0`  | 2026-08-20 | Added independent C++ file streams; improved file opening error handling; updated API documentation |
 
 ## V1.4.0
 
