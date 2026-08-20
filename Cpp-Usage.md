@@ -111,6 +111,8 @@ This function redirects standard input and/or standard output.
 
 Internally, it uses `freopen`.
 
+`cfs()` flushes the corresponding standard stream before redirection and reports an error if `freopen()` fails.
+
 ### Basic Example
 
 ```cpp
@@ -230,6 +232,10 @@ void cfs::closecfs();
 ```
 
 This function attempts to restore standard input and output back to the console.
+
+Before restoring the streams, `closecfs()` flushes `stdin` and `stdout`.
+
+If restoring either stream fails, an error message is printed to `std::cerr`.
 
 Example:
 
@@ -357,19 +363,27 @@ cfs::cout
 
 use the files opened by `cfs::cppfs()`.
 
-### File Names Must Be Valid
+### Optional Input or Output
 
-For `cfs::cppfs`, both parameters should be valid file names.
+The input or output file name can be omitted by passing `NULL` or `nullptr`.
 
-Recommended:
+For example:
+```cpp
+cfs::cppfs(nullptr, "test.out");
+```
+This opens only the output file stream.
 
 ```cpp
-cfs::cppfs("test.in", "test.out");
+cfs::cppfs("test.in", nullptr);
 ```
+This opens only the input file stream.
 
-Do not pass `NULL` or `nullptr` to `cfs::cppfs`.
+For C++98, use `NULL` instead of `nullptr`.  
 
-If you only need to redirect one side, use `cfs::cfs()` instead.
+### File Open Errors
+
+If an input or output file cannot be opened, `cppfs()` prints an error message to `std::cerr`.
+
 
 ### Reopening Protection
 
@@ -385,7 +399,7 @@ cfs::cppfs("b.in", "b.out");
 The second call will produce an error message:
 
 ```text
-Error-from-cfs Already open cppfs,please close first!
+Error-from-cfs Already open cppfs, please close first!
 ```
 
 Correct usage:
@@ -406,7 +420,9 @@ cfs::closecppfs();
 void cfs::closecppfs();
 ```
 
-This function closes `cfs::cin` and `cfs::cout` if they are open.
+This function closes `cfs::cin` and `cfs::cout` if they are open, then clears their stream state.
+
+Clearing the stream state allows the streams to be reused normally after calling `cppfs()` again.  
 
 Example:
 
@@ -449,10 +465,10 @@ int main() {
 }
 ```
 
-For version `1.3.0`, the output is:
+For version `1.4.0`, the output is:
 
 ```text
-1.3.0
+1.4.0
 ```
 
 ## Recommended Usage Style
@@ -566,27 +582,7 @@ cfs::cppfs("b.in", "b.out");
 cfs::closecppfs();
 ```
 
-### 2. Passing `NULL` or `nullptr` to `cppfs`
-
-Incorrect:
-
-```cpp
-cfs::cppfs(NULL, "test.out");
-```
-
-Use `cfs::cfs()` instead:
-
-```cpp
-cfs::cfs(NULL, "test.out");
-```
-
-or in C++11 or later:
-
-```cpp
-cfs::cfs(nullptr, "test.out");
-```
-
-### 3. Confusing `std::cin` with `cfs::cin`
+### 2. Confusing `std::cin` with `cfs::cin`
 
 `cfs::cppfs()` opens `cfs::cin`, not `std::cin`.
 
@@ -608,7 +604,7 @@ int n;
 cfs::cin >> n;
 ```
 
-### 4. Forgetting to close file streams
+### 3. Forgetting to close file streams
 
 Recommended:
 
@@ -622,7 +618,7 @@ cfs::closecppfs();
 
 Although file streams may be closed automatically when the program exits, explicitly closing them makes the program behavior clearer.
 
-### 5. Expecting `closecppfs` to restore `std::cin` or `std::cout`
+### 4. Expecting `closecppfs` to restore `std::cin` or `std::cout`
 
 `closecppfs()` only closes `cfs::cin` and `cfs::cout`.
 
