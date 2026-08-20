@@ -135,22 +135,6 @@ In this mode:
 
 This is useful when you want to use file streams and console streams separately.
 
-### Optional Input or Output
-
-Since version 1.4.0, `cppfs()` allows the input or output file name to be omitted.
-
-In C++11 and later, use `nullptr`:
-
-```cpp
-cfs::cppfs(nullptr, "test.out");
-```
-This redirects only the output stream.
-```cpp
-cfs::cppfs("test.in", nullptr);
-```
-This redirects only the input stream.  
-For C++98, use NULL instead.
-
 ## Method 2: Redirect Standard Streams
 
 You can also redirect standard input and output directly.
