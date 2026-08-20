@@ -14,7 +14,7 @@ For C++ projects, use:
 #include "cfs.hpp"
 ```
 
-Recommended standard:
+Supported standard:
 
 - C++98 or later
 
@@ -134,6 +134,22 @@ In this mode:
 - `std::cin` and `std::cout` are not redirected
 
 This is useful when you want to use file streams and console streams separately.
+
+### Optional Input or Output
+
+Since version 1.4.0, `cppfs()` allows the input or output file name to be omitted.
+
+In C++11 and later, use `nullptr`:
+
+```cpp
+cfs::cppfs(nullptr, "test.out");
+```
+This redirects only the output stream.
+```cpp
+cfs::cppfs("test.in", nullptr);
+```
+This redirects only the input stream.  
+For C++98, use NULL instead.
 
 ## Method 2: Redirect Standard Streams
 
