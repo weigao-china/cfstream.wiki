@@ -662,14 +662,18 @@ Error-from-cfs Already open cppfs,please close first!
 
 The function then returns without reopening the streams.
 
-
-
 ### `cfs::cppfs()` failed to open a file
 
 If the input file cannot be opened, an error message is printed to `std::cerr`:
 
 ```text
 Error-from-cfs Failed to open input file: <path>
+```
+
+If the output file cannot be opened, an error message is printed to `std::cerr`:
+
+```text
+Error-from-cfs Failed to open output file: <path>
 ```
 
 ### C standard too old
