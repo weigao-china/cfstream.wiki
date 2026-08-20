@@ -111,6 +111,8 @@ void cfs::cfs(const char* input, const char* output);
 
 其内部使用 `freopen` 实现。
 
+`cfs()` 会在重定向前刷新相应的标准流，并检查 `freopen()` 是否成功。如果重定向失败，会通过 `std::cerr` 输出错误信息。
+
 ### 基本示例
 
 ```cpp
@@ -232,6 +234,10 @@ void cfs::closecfs();
 该函数用于结束由 `cfs::cfs()` 建立的文件重定向，并尝试将标准输入输出恢复到控制台。
 
 它并不是永久关闭 `std::cin` 或 `std::cout` 本身，而是将标准流重新定向回控制台设备。
+
+恢复前，`closecfs()` 会刷新 `stdin` 和 `stdout`。
+
+如果恢复任一标准流失败，会通过 `std::cerr` 输出错误信息。
 
 示例：
 
@@ -355,19 +361,26 @@ cfs::cin
 cfs::cout
 ```
 
-### 文件名必须有效
+### 可选输入或输出
 
-对于 `cfs::cppfs`，两个参数都应该是有效的文件名。
+输入文件名或输出文件名可以通过传入 `NULL` 或 `nullptr` 来省略。
 
-推荐写法：
+例如：
+```cpp
+cfs::cppfs(nullptr, "test.out");
+```
+此时只打开输出文件流。
 
 ```cpp
-cfs::cppfs("test.in", "test.out");
+cfs::cppfs("test.in", nullptr);
 ```
+此时只打开输入文件流。
 
-不要向 `cfs::cppfs` 传入 `NULL` 或 `nullptr`。
+在 C++98 中，请使用 `NULL` 代替 `nullptr`。
 
-如果你只需要重定向输入或输出中的一边，请使用 `cfs::cfs()`。
+### 文件打开错误
+
+如果输入文件或输出文件无法打开，`cppfs()` 会通过 `std::cerr` 输出错误信息。
 
 ### 防止重复打开
 
@@ -383,7 +396,7 @@ cfs::cppfs("b.in", "b.out");
 第二次调用会输出错误信息：
 
 ```text
-Error-from-cfs Already open cppfs,please close first!
+Error-from-cfs Already open cppfs, please close first!
 ```
 
 正确写法：
@@ -404,7 +417,9 @@ cfs::closecppfs();
 void cfs::closecppfs();
 ```
 
-该函数会在 `cfs::cin` 和 `cfs::cout` 已打开时关闭它们。
+该函数会在 `cfs::cin` 和 `cfs::cout` 已打开时关闭它们，然后清除它们的流状态。
+
+清除流状态后，可以在再次调用 `cfs::cppfs()` 后正常重新使用这些文件流。
 
 示例：
 
@@ -447,10 +462,10 @@ int main() {
 }
 ```
 
-对于版本 `1.3.0`，输出为：
+对于版本 `1.4.0`，输出为：
 
 ```text
-1.3.0
+1.4.0
 ```
 
 ## 推荐使用方式
@@ -564,27 +579,7 @@ cfs::cppfs("b.in", "b.out");
 cfs::closecppfs();
 ```
 
-### 2. 向 `cppfs` 传入 `NULL` 或 `nullptr`
-
-错误写法：
-
-```cpp
-cfs::cppfs(NULL, "test.out");
-```
-
-应改用 `cfs::cfs()`：
-
-```cpp
-cfs::cfs(NULL, "test.out");
-```
-
-或在 C++11 及更高版本中：
-
-```cpp
-cfs::cfs(nullptr, "test.out");
-```
-
-### 3. 混淆 `std::cin` 和 `cfs::cin`
+### 2. 混淆 `std::cin` 和 `cfs::cin`
 
 `cfs::cppfs()` 打开的是 `cfs::cin`，不是 `std::cin`。
 
@@ -606,7 +601,7 @@ int n;
 cfs::cin >> n;
 ```
 
-### 4. 忘记关闭文件流
+### 3. 忘记关闭文件流
 
 推荐写法：
 
@@ -620,7 +615,7 @@ cfs::closecppfs();
 
 虽然程序结束时文件流通常会被自动关闭，但显式关闭可以让程序行为更清晰。
 
-### 5. 误以为 `closecppfs` 会恢复 `std::cin` 或 `std::cout`
+### 4. 误以为 `closecppfs` 会恢复 `std::cin` 或 `std::cout`
 
 `closecppfs()` 只会关闭 `cfs::cin` 和 `cfs::cout`。
 
